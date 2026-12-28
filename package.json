@@ -1,0 +1,47 @@
+{
+  "name": "openchamber-cli-bridge",
+  "version": "1.0.1",
+  "description": "OpenCode V2 provider plugin for Doubao CLI and CodeBuddy CLI in OpenChamber and OpenCode",
+  "license": "MIT",
+  "type": "module",
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": { "openchamber": ">=2.7.3" },
+    "contributes": {
+      "panel": { "id": "cli-bridge", "name": "CLI 管理", "icon": "panel/icon.svg", "entry": "panel/index.html" },
+      "service": { "entry": "service/main.js", "runtime": "host", "permissions": {} }
+    }
+  },
+  "exports": {
+    ".": "./build/index.js"
+  },
+  "files": [
+    "src",
+    "build/index.js",
+    "panel",
+    "service",
+    "NOTICE.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "esbuild panel/client.js --bundle --minify --outfile=panel/main.js && esbuild service/server.ts --bundle --platform=node --format=esm --outfile=service/main.js && esbuild src/index.ts --bundle --packages=external --platform=node --format=esm --outfile=build/index.js",
+    "prepack": "npm run build",
+    "check:panel": "esbuild node_modules/@openchamber/sdk/scripts/check-guest.ts --bundle --platform=node --format=esm --outfile=.state/check.mjs && node .state/check.mjs .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@opencode/client": "2.6.7",
+    "@opencode/plugin": "2.6.7",
+    "@opencode/schema": "2.6.7",
+    "effect": "4.1.0"
+  },
+  "devDependencies": {
+    "@ai-sdk/provider": "3.0.8",
+    "@openchamber/sdk": "2.7.3",
+    "@types/node": "^24.12.2",
+    "esbuild": "0.25.12",
+    "typescript": "^5.9.0"
+  }
+}

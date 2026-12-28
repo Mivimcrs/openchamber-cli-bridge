@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLI 管理</title><link rel="stylesheet" href="style.css"><script defer src="main.js"></script></head>
+<body>
+<header><h1>CLI 管理</h1><button id="read">重新读取</button></header>
+<p>显示插件上次报告的目录。刷新模型可检查当前连接。</p>
+<form id="form">
+  <main></main>
+  <fieldset disabled>
+    <label>面板顺序<select id="first"><option value="doubao-cli">豆包优先</option><option value="codebuddy-cli">CodeBuddy 优先</option></select></label>
+    <p>路径和启停在插件下次加载时生效。不会中断当前对话。</p>
+    <footer><button type="button" id="reset">恢复默认</button><button class="save">保存设置</button></footer>
+  </fieldset>
+</form>
+<p id="notice" role="status">正在连接本地服务…</p>
+<template>
+  <section>
+    <header><h2></h2><label><input type="checkbox"> 启用</label></header>
+    <div class="metrics"><strong></strong><button type="button">刷新模型</button></div>
+    <p class="time"></p><output></output>
+    <details><summary>启动脚本</summary><p class="path"></p><input type="text" aria-label="绝对路径" placeholder="留空自动查找" spellcheck="false"><p class="hint"></p></details>
+  </section>
+</template>
+</body></html>

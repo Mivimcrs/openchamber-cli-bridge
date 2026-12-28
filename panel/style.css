@@ -1,0 +1,15 @@
+:root{color-scheme:light dark;--accent:light-dark(#006857,#67dfc1);--line:color-mix(in srgb,currentColor 15%,transparent)}
+*{box-sizing:border-box}
+body{font:13px/1.55 system-ui,"Microsoft YaHei",sans-serif;margin:0 auto;padding:16px;max-width:620px;color:CanvasText}
+body[data-theme=dark]{color-scheme:dark}body[data-theme=light]{color-scheme:light}
+header,footer,.metrics,fieldset label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:18px}h2{font-size:15px}
+p{opacity:.73;font-size:12px;overflow-wrap:anywhere;margin:7px 0 12px}
+section{margin:14px 0;border:1px solid var(--line);border-radius:12px;padding:13px;background:color-mix(in srgb,Canvas 94%,CanvasText)}
+.metrics{margin-top:16px}strong{color:var(--accent);font-variant-numeric:tabular-nums}
+button,select,input[type=text]{padding:6px 9px;color:inherit;background:transparent;border:1px solid var(--line);font:inherit;border-radius:7px}
+input[type=text]{width:100%;background:Canvas}input[type=checkbox]{accent-color:var(--accent);vertical-align:middle}
+button,select,summary{cursor:pointer}button:hover{background:var(--line)}button:disabled{opacity:.48;cursor:default}
+summary{font-size:12px}details{padding-top:10px;border-top:1px solid var(--line)}fieldset{border:none;padding:0;margin:18px 0;min-width:0}
+.save,.save:hover{background:var(--accent);color:Canvas;font-weight:600}
+output,#notice{display:block;color:var(--accent);font-size:12px;margin:8px 0}output:empty{display:none}
